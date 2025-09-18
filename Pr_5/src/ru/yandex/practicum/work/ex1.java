@@ -1,0 +1,33 @@
+package ru.yandex.practicum.work;
+
+import java.util.Scanner;
+
+public class ex1 {
+    public static void main(String[] args) {
+        firstTask();
+
+    }
+
+    static void firstTask() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Введите имя работника:");
+        WorkCalculator calculator = new WorkCalculator(scanner.next());
+
+        System.out.println("Введите коэффициент в формате 1.5:");
+        calculator.coefficient = scanner.nextDouble();
+
+        System.out.println("Введите количество отработанных дней без коэффициента:");
+        double hoursWithoutCoefficient = calculator.calculate(scanner.nextInt());
+
+        System.out.println("Введите количество отработанных дней с коэффициентом:");
+        double hoursWithCoefficient = calculator.calculateWithCoefficient(scanner.nextInt());
+
+        double allWorkHours = hoursWithoutCoefficient + hoursWithCoefficient;
+        System.out.printf("Работник %s отработал %.2f часов.",
+                calculator.getWorkerName(), allWorkHours);
+    }
+}
+
+
+
+
